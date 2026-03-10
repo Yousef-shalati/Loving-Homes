@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loving Homes | Stay Cost Calculator</title>
+    <meta name="description"
+        content="Estimate the cost of your dog's stay at Loving Homes luxury hotel using our online pricing calculator.">
+
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Theme Initialization Script -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-paw"></i> Loving Homes
+            </a>
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="facilities.html">Facilities</a>
+                    <a href="calculator.html" class="active">Price Calculator</a>
+                    <a href="contact.html" class="btn-primary" style="margin-left: 15px;">Contact Us</a>
+                </nav>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Price Calculator Section -->
+        <section class="calculator section-padding bg-light">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Stay Cost Calculator</h2>
+                    <p>Estimate the cost of your dog's luxurious vacation.</p>
+                </div>
+
+                <div class="calc-container">
+                    <form id="priceCalculator" class="calc-form">
+                        <div class="form-group">
+                            <label for="packageType">Select Package</label>
+                            <select id="packageType" required>
+                                <option value="500">Premium Suite ($500/night)</option>
+                                <option value="300">Classic Room ($300/night)</option>
+                                <option value="150" selected>Day Care ($150/day)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numDays">Number of Days</label>
+                            <input type="number" id="numDays" min="1" placeholder="e.g., 3" required>
+                        </div>
+
+                        <button type="button" id="calculateBtn" class="btn-primary full-width">Calculate Total</button>
+
+                        <div id="errorMessage" class="error-msg"></div>
+                        <div id="totalCost" class="total-result">
+                            Total Cost: <span>$0</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo footer-logo">
+                    <i class="fa-solid fa-paw"></i> Loving Homes
+                </a>
+                <p>Hong Kong's premier luxury dog hotel. Providing extraordinary care and comfort for your best friend.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Luxury Avenue, Central, Hong Kong</p>
+                <p><i class="fa-solid fa-phone"></i> +852 1234 5678</p>
+                <p><i class="fa-solid fa-envelope"></i> hello@lovinghomes.hk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Loving Homes Luxury Dog Hotel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Calculator JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const calculateBtn = document.getElementById('calculateBtn');
+            const packageTypeSelect = document.getElementById('packageType');
+            const numDaysInput = document.getElementById('numDays');
+            const totalCostDiv = document.getElementById('totalCost');
+            const errorMessageDiv = document.getElementById('errorMessage');
+
+            calculateBtn.addEventListener('click', () => {
+                errorMessageDiv.style.display = 'none';
+                totalCostDiv.style.display = 'none';
+
+                const packagePrice = parseInt(packageTypeSelect.value, 10);
+                const numDays = parseInt(numDaysInput.value, 10);
+
+                if (isNaN(numDays) || numDays < 1) {
+                    errorMessageDiv.textContent = 'Please enter a valid number of days (1 or more).';
+                    errorMessageDiv.style.display = 'block';
+                    return;
+                }
+
+                const totalCost = packagePrice * numDays;
+
+                const costSpan = totalCostDiv.querySelector('span');
+                costSpan.textContent = `$${totalCost.toLocaleString()}`;
+
+                totalCostDiv.style.opacity = '0';
+                totalCostDiv.style.display = 'block';
+
+                setTimeout(() => {
+                    totalCostDiv.style.transition = 'opacity 0.3s ease';
+                    totalCostDiv.style.opacity = '1';
+                }, 10);
+            });
+        });
+    </script>
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

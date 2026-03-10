@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loving Homes | Services</title>
+    <meta name="description" content="Discover our premium dog hotel services, from luxury suites to lively day care.">
+
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Theme Initialization Script -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-paw"></i> Loving Homes
+            </a>
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="services.html" class="active">Services</a>
+                    <a href="facilities.html">Facilities</a>
+                    <a href="calculator.html">Price Calculator</a>
+                    <a href="contact.html" class="btn-primary" style="margin-left: 15px;">Contact Us</a>
+                </nav>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Services Section -->
+        <section class="services section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Service Packages</h2>
+                    <p>Choose the perfect stay for your beloved dog, tailored to their comfort and needs.</p>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Premium -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Premium Dog Suite">
+                        <div class="card-content">
+                            <h3>Premium Suite</h3>
+                            <div class="price">$500 <span>/ night</span></div>
+                            <p>A luxury private suite with a plush velvet bed, webcam access, daily grooming, and
+                                gourmet
+                                meals.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Private room</li>
+                                <li><i class="fa-solid fa-check"></i> 24/7 Webcam</li>
+                                <li><i class="fa-solid fa-check"></i> Gourmet meals</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Classic -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Classic Dog Room">
+                        <div class="card-content">
+                            <h3>Classic Room</h3>
+                            <div class="price">$300 <span>/ night</span></div>
+                            <p>Comfortable and modern boarding with high-quality bedding, daily walks, and premium food.
+                            </p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Comfortable bedding</li>
+                                <li><i class="fa-solid fa-check"></i> Daily walks</li>
+                                <li><i class="fa-solid fa-check"></i> Social playtime</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Day Care -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Dog Day Care">
+                        <div class="card-content">
+                            <h3>Day Care</h3>
+                            <div class="price">$150 <span>/ day</span></div>
+                            <p>An indoor luxury play area for dogs to socialize, exercise, and have fun while you're at
+                                work.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Socialization</li>
+                                <li><i class="fa-solid fa-check"></i> Agility equipment</li>
+                                <li><i class="fa-solid fa-check"></i> Expert supervision</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="index.html" class="logo footer-logo">
+                    <i class="fa-solid fa-paw"></i> Loving Homes
+                </a>
+                <p>Hong Kong's premier luxury dog hotel. Providing extraordinary care and comfort for your best friend.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Luxury Avenue, Central, Hong Kong</p>
+                <p><i class="fa-solid fa-phone"></i> +852 1234 5678</p>
+                <p><i class="fa-solid fa-envelope"></i> hello@lovinghomes.hk</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Loving Homes Luxury Dog Hotel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
